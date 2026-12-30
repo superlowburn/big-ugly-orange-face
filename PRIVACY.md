@@ -1,6 +1,6 @@
 # Big Ugly Orange Face Privacy Policy
 
-**Effective date: August 23, 2026**
+**Effective date: December 30, 2026**
 
 Big Ugly Orange Face is a Chrome extension that frosts likely matches for subjects you choose. It works locally in your browser.
 
@@ -14,7 +14,11 @@ Chrome local storage saves your protection setting, matching words, pause expiry
 
 ## Data collection and sharing
 
-Big Ugly Orange Face does not transmit page content, images, browsing activity, or settings to the developer. It has no analytics, advertising, tracking pixels, or developer-operated server and does not download or execute remote code.
+Big Ugly Orange Face does not transmit page content, images, browsing activity, or settings to the developer. It has no analytics, advertising, tracking pixels, or developer-operated server and does not download or execute remote code. The extension itself collects no data.
+
+## Welcome and uninstall pages
+
+On first install only, the extension opens https://automadic.ai/extensions/buof/welcome/ in a browser tab. After uninstall, Chrome may open https://automadic.ai/extensions/buof/bye/. Those pages are hosted on automadic.ai. Visiting them is a normal website visit; the extension does not send your settings, page content, or browsing activity to those pages.
 
 ## Embedded videos
 

@@ -23,7 +23,7 @@ describe("mountOptions", () => {
     document.body.innerHTML = new DOMParser().parseFromString(source, "text/html").body.innerHTML;
   });
 
-  it("contains only subject controls", async () => {
+  it("contains subject controls and a quiet Automadic cross-promo block", async () => {
     const root = document.querySelector<HTMLElement>("#app")!;
     await mountOptions(root, chromeApi({ "legacy-site-rule": "ignored" }));
 
@@ -35,9 +35,19 @@ describe("mountOptions", () => {
       "Frosts over pictures of the Orange One so you don't see that Big Ugly Orange Face everywhere.",
     );
     expect(root.textContent).toContain("Subjects to frost");
+    expect(root.textContent).toContain("More from Automadic");
+    expect(root.textContent).toContain("FFS is a feed cleaner for X, Reddit and YouTube.");
+    expect(root.textContent).toContain(
+      "CANazon highlights Canadian brands and frosts recognized American brands on Amazon.",
+    );
+    expect(root.textContent).toContain("Published by Automadic.");
+    expect(root.textContent).not.toContain("SuperLowBurn");
     expect(root.textContent).not.toContain("Sites showing");
     expect(root.querySelector("#site-rules")).toBeNull();
     expect(root.querySelector("#demo-media")).toBeNull();
+    expect(root.querySelector<HTMLAnchorElement>("#more-from-automadic a")?.href).toBe(
+      "https://automadic.ai/extensions/?utm_source=buof&utm_medium=extension&utm_campaign=crosspromo",
+    );
   });
 
   it("loads and saves the editable subject preset", async () => {
