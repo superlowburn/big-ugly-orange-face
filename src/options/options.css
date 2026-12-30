@@ -170,6 +170,21 @@ h2 {
   background: #fbfaf5;
   font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+.more-from h2 {
+  font-size: 24px;
+}
+.more-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+.more-list li + li { margin-top: 8px; }
+.more-list strong { color: var(--ink); }
+.more-link { margin: 16px 0 0; }
+.more-link a { color: var(--accent); }
+
 footer {
   display: grid;
   gap: 4px;

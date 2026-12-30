@@ -28,7 +28,7 @@ async function launchExtension(): Promise<{
     });
   });
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");
-  // The extension opens Settings once on install. Let that tab arrive and close it
+  // The extension opens the welcome page once on install. Let that tab arrive and close it
   // before creating the page owned by the test.
   await new Promise((resolveDelay) => setTimeout(resolveDelay, 250));
   await Promise.all(context.pages().map((existingPage) => existingPage.close()));
@@ -208,6 +208,11 @@ test("shows the new settings identity without site controls", async ({}, testInf
     await expect(extension.page).toHaveTitle("Big Ugly Orange Face Settings");
     await expect(extension.page.locator(".brand")).toContainText("Big Ugly Orange Face");
     await expect(extension.page.getByRole("heading", { name: "Subjects to frost" })).toBeVisible();
+    await expect(extension.page.getByRole("heading", { name: "More from Automadic" })).toBeVisible();
+    await expect(extension.page.getByRole("link", { name: "See Automadic extensions" })).toHaveAttribute(
+      "href",
+      "https://automadic.ai/extensions/?utm_source=buof&utm_medium=extension&utm_campaign=crosspromo",
+    );
     await expect(extension.page.getByText("Sites showing images and videos")).toHaveCount(0);
     await testInfo.attach("settings", {
       body: await extension.page.screenshot({ fullPage: true }),

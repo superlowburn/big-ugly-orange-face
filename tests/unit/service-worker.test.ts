@@ -3,6 +3,7 @@ import {
   handleExtensionMessage,
   installFirstRun,
   installProviderGateLifecycle,
+  UNINSTALL_PAGE_URL,
 } from "../../src/background/service-worker";
 
 describe("handleExtensionMessage", () => {
@@ -71,18 +72,22 @@ describe("installProviderGateLifecycle", () => {
 });
 
 describe("installFirstRun", () => {
-  it("opens Settings once on install but not update", async () => {
+  it("sets the uninstall URL and opens the welcome page once on install but not update", async () => {
     let listener!: (details: { reason: string }) => void;
-    const openOptionsPage = vi.fn().mockResolvedValue(undefined);
+    const openWelcomePage = vi.fn().mockResolvedValue(undefined);
+    const setUninstallURL = vi.fn().mockResolvedValue(undefined);
     installFirstRun({
       onInstalled: { addListener: (next) => { listener = next; } },
-      openOptionsPage,
+      openWelcomePage,
+      setUninstallURL,
     });
 
     listener({ reason: "update" });
     listener({ reason: "install" });
     await Promise.resolve();
 
-    expect(openOptionsPage).toHaveBeenCalledTimes(1);
+    expect(setUninstallURL).toHaveBeenCalledTimes(1);
+    expect(setUninstallURL).toHaveBeenCalledWith(UNINSTALL_PAGE_URL);
+    expect(openWelcomePage).toHaveBeenCalledTimes(1);
   });
 });

@@ -6,9 +6,9 @@
 
 > Frosts over pictures of the Orange One so you don't see that Big Ugly Orange Face everywhere.
 
-Big Ugly Orange Face is a Chrome extension that frosts likely pictures of Donald Trump while leaving ordinary images and videos visible. It works locally using descriptions, filenames, captions, links, nearby titles, and video posters. It does not perform face recognition or upload page content.
+Big Ugly Orange Face is a Chrome extension from Automadic that frosts likely pictures of Donald Trump while leaving ordinary images and videos visible. It works locally using descriptions, filenames, captions, links, nearby titles, and video posters. It does not perform face recognition or upload page content.
 
-**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/ekjffgnoilolmfkbiijaeleklimmcoam) · [Demo & landing page](https://automadic.ai/big-ugly-orange-face/) · [Download v0.1.2 ZIP](https://github.com/superlowburn/big-ugly-orange-face/releases/tag/v0.1.2)
+**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/ekjffgnoilolmfkbiijaeleklimmcoam) · [Demo & landing page](https://automadic.ai/big-ugly-orange-face/) · [Automadic extensions](https://automadic.ai/extensions/) · [Download v0.1.3 ZIP](big-ugly-orange-face-0.1.3.zip)
 
 ## What it does
 
@@ -19,17 +19,18 @@ Big Ugly Orange Face is a Chrome extension that frosts likely pictures of Donald
 - Pauses and mutes matched native videos.
 - Withholds matched YouTube and Vimeo embeds until you reveal them.
 - Stores settings locally.
+- On first install, opens a welcome page on automadic.ai. After uninstall, Chrome may open a short goodbye page on the same site.
 
 ## Install the ZIP
 
 Chrome cannot load the ZIP directly. Download and extract it first.
 
-1. Download [big-ugly-orange-face-0.1.2.zip](big-ugly-orange-face-0.1.2.zip).
+1. Download [big-ugly-orange-face-0.1.3.zip](big-ugly-orange-face-0.1.3.zip).
 2. Double-click the ZIP to extract it.
 3. Open `chrome://extensions` in Chrome.
 4. Turn on **Developer mode**.
 5. Click **Load unpacked**.
-6. Select the extracted `big-ugly-orange-face-0.1.2` folder. It should contain `manifest.json` at its top level.
+6. Select the extracted `big-ugly-orange-face-0.1.3` folder. It should contain `manifest.json` at its top level.
 
 ## Install from source
 

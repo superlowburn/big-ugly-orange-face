@@ -29,11 +29,17 @@ interface NavigationLifecycleEvents {
   };
 }
 
+export const WELCOME_PAGE_URL =
+  "https://automadic.ai/extensions/buof/welcome/?utm_source=buof&utm_medium=extension&utm_campaign=welcome";
+export const UNINSTALL_PAGE_URL =
+  "https://automadic.ai/extensions/buof/bye/?utm_source=buof&utm_medium=extension&utm_campaign=bye";
+
 interface FirstRunRuntime {
   onInstalled: {
     addListener(listener: (details: { reason: string }) => void): void;
   };
-  openOptionsPage(): Promise<void>;
+  setUninstallURL(url: string): Promise<void> | void;
+  openWelcomePage(): Promise<void>;
 }
 
 type WorkerResponse = { grantId: number; source: string } | { opened: true } | { revoked: true } | {
@@ -119,8 +125,9 @@ export async function installProviderGateLifecycle(
 }
 
 export function installFirstRun(runtime: FirstRunRuntime): void {
+  void Promise.resolve(runtime.setUninstallURL(UNINSTALL_PAGE_URL)).catch(() => undefined);
   runtime.onInstalled.addListener(({ reason }) => {
-    if (reason === "install") void runtime.openOptionsPage();
+    if (reason === "install") void runtime.openWelcomePage();
   });
 }
 
@@ -154,4 +161,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return true;
 });
 
-if (chrome.runtime.onInstalled) installFirstRun(chrome.runtime);
+if (chrome.runtime.onInstalled) {
+  installFirstRun({
+    onInstalled: chrome.runtime.onInstalled,
+    setUninstallURL: (url) => chrome.runtime.setUninstallURL(url),
+    openWelcomePage: async () => {
+      await chrome.tabs.create({ url: WELCOME_PAGE_URL });
+    },
+  });
+}

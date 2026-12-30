@@ -9,7 +9,9 @@ describe("extension manifest", () => {
     expect(manifest.description).toBe(
       "Frost over images of people or things you’re sick of seeing—like that Big Ugly Orange Face.",
     );
-    expect(manifest.version).toBe("0.1.2");
+    expect(manifest.version).toBe("0.1.3");
+    expect(manifest.homepage_url).toBe("https://automadic.ai/extensions/");
+    expect(manifest.author).toBeUndefined();
   });
 
   it("loads the content script at document_start in every frame", () => {
