@@ -6,7 +6,7 @@
 
 > Frosts over pictures of the Orange One so you don't see that Big Ugly Orange Face everywhere.
 
-Big Ugly Orange Face is a Chrome extension from Automadic that frosts likely pictures of Donald Trump while leaving ordinary images and videos visible. It works locally using descriptions, filenames, captions, links, nearby titles, and video posters. It does not perform face recognition or upload page content.
+Big Ugly Orange Face is a browser extension from Automadic that frosts likely pictures of Donald Trump while leaving ordinary images and videos visible. It works locally using descriptions, filenames, captions, links, nearby titles, and video posters. It does not perform face recognition or upload page content.
 
 **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/ekjffgnoilolmfkbiijaeleklimmcoam) · [Demo & landing page](https://automadic.ai/big-ugly-orange-face/) · [Automadic extensions](https://automadic.ai/extensions/) · [Download v0.1.3 ZIP](big-ugly-orange-face-0.1.3.zip)
 
@@ -19,7 +19,7 @@ Big Ugly Orange Face is a Chrome extension from Automadic that frosts likely pic
 - Pauses and mutes matched native videos.
 - Withholds matched YouTube and Vimeo embeds until you reveal them.
 - Stores settings locally.
-- On first install, opens a welcome page on automadic.ai. After uninstall, Chrome may open a short goodbye page on the same site.
+- On first install, opens a welcome page on automadic.ai. After uninstall, the browser may open a short goodbye page on the same site.
 
 ## Install the ZIP
 
@@ -43,6 +43,17 @@ npm run build
 
 In Chrome, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this repository's `dist` folder.
 
+## Firefox
+
+Firefox 152 or later. Build and package with:
+
+```sh
+npm ci
+npm run package:firefox
+```
+
+That writes `dist-firefox/`, `big-ugly-orange-face-0.1.3-firefox.zip`, and `big-ugly-orange-face-0.1.3-firefox-source.zip`. Temporary install: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `dist-firefox/manifest.json`. AMO rebuild instructions are in [FIREFOX.md](FIREFOX.md). Listing copy is in [store/firefox/](store/firefox/).
+
 ## Use
 
 1. Protection starts on unless you previously turned it off. Edit matching words in Settings.
@@ -57,4 +68,4 @@ npm ci
 npm run verify
 ```
 
-The production extension is built into `dist/`.
+The Chrome production extension is built into `dist/`. The Firefox production extension is built into `dist-firefox/`.
