@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Big Ugly Orange Face",
+  "description": "Frost over images of people or things you’re sick of seeing—like that Big Ugly Orange Face.",
+  "version": "0.1.3",
+  "homepage_url": "https://automadic.ai/extensions/",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "buof@automadic.ai",
+      "strict_min_version": "152.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess", "webNavigation"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.youtube-nocookie.com/*",
+    "https://player.vimeo.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "provider_pre_request_gate",
+      "enabled": true,
+      "path": "provider-rules.json"
+    }]
+  },
+  "web_accessible_resources": [{
+    "resources": ["provider-blocked.html"],
+    "matches": ["<all_urls>"]
+  }],
+  "background": { "scripts": ["service-worker.js"] },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["shadow-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

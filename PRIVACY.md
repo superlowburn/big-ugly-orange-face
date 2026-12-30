@@ -2,7 +2,7 @@
 
 **Effective date: December 30, 2026**
 
-Big Ugly Orange Face is a Chrome extension that frosts likely matches for subjects you choose. It works locally in your browser.
+Big Ugly Orange Face is a browser extension that frosts likely matches for subjects you choose. It works locally in Chrome and Firefox.
 
 ## What the extension processes
 
@@ -10,7 +10,7 @@ The extension reads media elements and nearby page information such as descripti
 
 ## Information stored on your device
 
-Chrome local storage saves your protection setting, matching words, pause expiry, site exceptions and per-site description preferences. It also keeps a weekly total and week start, not a history of individual matches. The current page count is calculated in memory. Settings remain in your Chrome profile until you change them, clear the extension's data, or uninstall it.
+Browser local storage saves your protection setting, matching words, pause expiry, site exceptions and per-site description preferences. It also keeps a weekly total and week start, not a history of individual matches. The current page count is calculated in memory. Settings remain in your browser profile until you change them, clear the extension's data, or uninstall it.
 
 ## Data collection and sharing
 
@@ -18,7 +18,7 @@ Big Ugly Orange Face does not transmit page content, images, browsing activity, 
 
 ## Welcome and uninstall pages
 
-On first install only, the extension opens https://automadic.ai/extensions/buof/welcome/ in a browser tab. After uninstall, Chrome may open https://automadic.ai/extensions/buof/bye/. Those pages are hosted on automadic.ai. Visiting them is a normal website visit; the extension does not send your settings, page content, or browsing activity to those pages.
+On first install only, the extension opens https://automadic.ai/extensions/buof/welcome/ in a browser tab. After uninstall, the browser may open https://automadic.ai/extensions/buof/bye/. Those pages are hosted on automadic.ai. Visiting them is a normal website visit; the extension does not send your settings, page content, or browsing activity to those pages. The Firefox add-on declares `data_collection_permissions` of none.
 
 ## Embedded videos
 

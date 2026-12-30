@@ -1,0 +1,12 @@
+{
+  "name": "Big Ugly Orange Face",
+  "slug": "big-ugly-orange-face",
+  "author": "Automadic",
+  "support_url": "https://automadic.ai/extensions/",
+  "support_email": "hello@automadic.ai",
+  "homepage": "https://automadic.ai/extensions/",
+  "license": "MIT",
+  "categories": ["appearance", "other"],
+  "summary": "Frosts likely photos of Donald Trump while you browse. Click the frost to peek, then frost it again. Matching uses captions, filenames, and nearby text, not faces. Ordinary pictures stay visible. Sometimes it gets the eggs.",
+  "description": "Frost photos of Donald Trump while you read the news. Click to peek.\n\nHow many photos of Donald Trump does it take to illustrate an article about the price of eggs?\n\nTry zero.\n\nBig Ugly Orange Face puts frosted glass over pictures it thinks are of him. Click the glass if you want to check. Click “Frost again” if, yep, it’s him.\n\nIt goes by the caption, filename and other text on the page. Sometimes it gets the eggs. It can miss him, and it can frost the wrong picture. It does not look at faces or upload your images.\n\nChoose the names in Settings. Pause for 15 minutes from the toolbar, or turn it off on one site. The first time you install it, a welcome page on automadic.ai opens. After uninstall, Firefox may open a short goodbye page on the same site. Settings also lists other Automadic extensions.\n\nThe extension needs access to the sites you visit to check pictures. It looks at text, not faces. It collects no data."
+}
